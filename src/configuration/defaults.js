@@ -50,5 +50,6 @@ module.exports = function () {
 function basePath() {
     return environment.hosted
         ? (process.env.HOME || '') + "\\site\\wwwroot"
-        : path.dirname(require.main.filename);
+        // require.main is undefined when the entry point is an ES module.
+        : (require.main ? path.dirname(require.main.filename) : process.cwd());
 }
