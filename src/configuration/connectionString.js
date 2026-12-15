@@ -21,8 +21,8 @@ module.exports = {
                 type: properties['authentication type'] || 'default'
             },
             options: {
-                // Azure requires encryption
-                encrypt: module.exports.serverRequiresEncryption(server) || parseBoolean(properties['encrypt']),
+                // Azure requires encryption; 'strict' selects TDS 8.0, the only mode that allows TLS 1.3.
+                encrypt: parseEncrypt(properties['encrypt']) || module.exports.serverRequiresEncryption(server) || false,
                 clientId: properties['client id'] 
             }
         };
@@ -50,6 +50,12 @@ module.exports = {
 
             var start = value.lastIndexOf(',');
             return start === -1 ? undefined : parseInt(value.substring(start + 1));
+        }
+
+        function parseEncrypt(value) {
+            if (value && value.toLowerCase() === 'strict')
+                return 'strict';
+            return parseBoolean(value);
         }
 
         function parseBoolean(value) {

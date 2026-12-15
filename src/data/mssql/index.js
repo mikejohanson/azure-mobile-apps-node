@@ -71,7 +71,7 @@ module.exports = function (configuration) {
 
     function setEncryption() {
         configuration.options = configuration.options || {};
-        if(connectionStrings.serverRequiresEncryption(configuration.server)) {
+        if(connectionStrings.serverRequiresEncryption(configuration.server) && configuration.options.encrypt !== 'strict') {
             log.verbose('SQL Azure database detected - setting connection encryption');
             configuration.options.encrypt = true;
         }
